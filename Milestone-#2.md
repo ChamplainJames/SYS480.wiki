@@ -11,7 +11,7 @@
  # AD Install
 * Install-WindowsFeature -Name AD-Domain-Services -IncludeManagementTools
 * Install-ADDSForest -DomainName "james.local"
-* # Creating New AD User
+ # Creating New AD User
 * $password = Read-Host "Please enter a password for the james.adm user" -AsSecureString
 * New-ADUser -Name james.adm -AccountPassword $password -Passwordneverexpires $true -Enabled $true
 * Add-ADGroupMember -Identity "Domain Admins" -Members james.adm
