@@ -21,8 +21,8 @@ Go within the Powershell and enter the following configuration for the Network A
 * Install-WindowsFeature -Name AD-Domain-Services -IncludeManagementTools
 * Install-ADDSForest -DomainName "james.local"
 * # Creating New AD User
-* $password = Read-Host "Please enter a password for the sean.adm user" -AsSecureString
-* New-ADUser -Name sean.adm -AccountPassword $password -Passwordneverexpires $true -Enabled $true
+* $password = Read-Host "Please enter a password for the james.adm user" -AsSecureString
+* New-ADUser -Name james.adm -AccountPassword $password -Passwordneverexpires $true -Enabled $true
 * Add-ADGroupMember -Identity "Domain Admins" -Members james.adm
 * Add-ADGroupMember -Identity "Enterprise Admins" -Members jame.adm
 * # Adding DNS
@@ -40,15 +40,12 @@ Go within the Powershell and enter the following configuration for the Network A
 * netsh dhcp add securitygroups
 * Restart-Service dhcpserver
 * # Adding DHCP Scope
-* Get-WindowsFeature -Name DHCP
-* Install-WindowsFeature DHCP -IncludeManagementTools
-* Import-Module DHCPServer
-* Get-Module -ListAvailable | Where-Object {$_.Name -like "*dhcp*" }
-* Restart-Service -Name dhcpserver
-* netsh dhcp server add scope 10.0.17.0 255.255.255.0 "james.local"
-* netsh dhcp server scope 10.0.17.0 set range 10.0.17.101 10.0.17.150 - This is where I am running into issues
+Add-DnsServerResourceRecordA -Name "vcenter" -ZoneName "andy.local" -IPv4Address "10.0.17.3" -CreatePTR
+Add-DnsServerResourceRecordA -Name "480-fw" -ZoneName "andy.local" -IPv4Address "10.0.17.2" -CreatePTR
+Add-DnsServerResourceRecordA -Name "xubuntu-wan" -ZoneName "andy.local" -IPv4Address "10.0.17.100" -CreatePTR
+Add-DnsServerResourceRecordPtr -Name "dc1" -ZoneName “17.0.10.in-addr.arpa” -AllowUpdateAny -PtrDomainName "dc1.andy.local."
 
 * # Finishing DHCP in Domain Controller
-* Add-DhcpServerInDC -DnsName "dc1.sean.local" -IPAddress 10.0.17.4
+* Add-DhcpServerInDC -DnsName "dc1.james.local" -IPAddress 10.0.17.4
 * Restart-service dhcpserver
 
