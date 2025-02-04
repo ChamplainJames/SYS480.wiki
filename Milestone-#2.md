@@ -8,34 +8,29 @@
 #### Setting up the AD machine
 
 
-Adding AD DS, DNS, and DHCP
-Go within the Powershell and enter the following configuration for the Network Adapter making sure that you have
-* Ip Address as 10.0.17.4
-* Subnet 255.255.255.0
-* Default Gateway 10.0.17.2
-* Preferred DNS Server 10.0.17.2
-* Run a ssh command to your administrator user on Windows similar to the screenshot below
-* ssh administrator@10.0.17.4
-* Enter the deployer password and you are now ready to deploy AD, DNS, and DHCP onto you Windows box from Xubuntu.
 * # AD Install
-
-* Installing ADDS
 * Install-WindowsFeature -Name AD-Domain-Services -IncludeManagementTools
-* Install-ADDSForest -DomainName andy.local -InstallDNS
-* Installing DNS
-* Install-WindowsFeature -Name DNS -IncludeManagementTools
-* Creating A and PTR Records
-* Add-DnsServerResourceRecordA -Name "vcenter" -ZoneName "andy.local" -IPv4Address "10.0.17.3" -CreatePTR
-* Add-DnsServerResourceRecordA -Name "480-fw" -ZoneName "andy.local" -IPv4Address "10.0.17.2" -CreatePTR
-* Add-DnsServerResourceRecordA -Name "xubuntu-wan" -ZoneName "andy.local" -IPv4Address "10.0.17.100" -CreatePTR
-* Add-DnsServerResourceRecordPtr -Name "dc1" -ZoneName “17.0.10.in-addr.arpa” -AllowUpdateAny -PtrDomainName "dc1.andy.local."
-* Enabling RDP via Powershell
-* Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -name "fDenyTSConnections" -value 0
-* Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
-* DHCP
-* Add-DhcpServerv4Scope -Name "first-scope"-StartRange 10.0.17.101 -EndRange 10.0.17.150 -SubnetMask 255.255.255.0
-* Set-DhcpServerv4OptionValue -ScopeId 10.0.17.0 -DnsServer 10.0.17.4 -Router 10.0.17.2
-* Creating Domain Admin User
-* $password = Read-Host "Enter PWD for user" -AsSecureString
-* New-ADUser -Name andy-adm -AccountPassword $password -Passwordneverexpires $true
-* Add-ADGroupMember -Identity "Domain Admins" -Members andy-adm
+* Install-ADDSForest -DomainName "james.local"
+* # Creating New AD User
+* $password = Read-Host "Please enter a password for the james.adm user" -AsSecureString
+* New-ADUser -Name james.adm -AccountPassword $password -Passwordneverexpires $true -Enabled $true
+* Add-ADGroupMember -Identity "Domain Admins" -Members james.adm
+* Add-ADGroupMember -Identity "Enterprise Admins" -Members james.adm
+* # Adding DNS
+* Install-WindowsFeature DNS -IncludeManagementTools
+* Add-DnsServerPrimaryZone -NetworkID 10.0.17.0/24 -ZoneFile “17.0.10.in-addr.arpa.dns”
+* Add-DnsServerResourceRecordA -CreatePtr -Name "vcenter" -ZoneName "james.local” -AllowUpdateAny -IPv4Address "10.0.17.3" -CreatePTR
+* Add-DnsServerResourceRecordA -CreatePtr -Name "fw-super1" -ZoneName "james.local" -AllowUpdateAny -IPv4Address "10.0.17.2" -CreatePTR
+* Add-DnsServerResourceRecordA -CreatePtr -Name "xubuntu-wan" -ZoneName "james.local" -AllowUpdateAny -IPv4Address "10.0.17.100" -CreatePTR
+* Add-DnsServerResourceRecordPtr -Name "4" -ZoneName “17.0.10.in-addr.arpa” -AllowUpdateAny -AgeRecord -PtrDomainName "dc1.james.local."
+* # Adding DHCP
+* Install-WindowsFeature DHCP -IncludeManagementTools
+* netsh dhcp add securitygroups
+* Restart-Service dhcpserver
+* # Adding DHCP Scope
+* Add-DHCPServerv4Scope -Name “james-scope” -StartRange 10.0.17.101 -EndRange 10.0.17.150 -SubnetMask 255.255.255.0 -State Active
+* Set-DHCPServerv4Scope -ScopeID 10.0.17.0 -Name “james-scope” -State Active -LeaseDuration 1.00:00:00
+* Set-DHCPServerv4OptionValue -ScopeID 10.0.17.0 -DnsDomain dc1.james.local -DnsServer 10.0.17.4 -Router 10.0.17.2
+* # Finishing DHCP in Domain Controller
+* Add-DhcpServerInDC -DnsName "dc1.james.local" -IPAddress 10.0.17.4
+* Restart-service dhcpserver
