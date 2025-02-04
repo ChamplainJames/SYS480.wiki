@@ -6,7 +6,7 @@
 * > Create new VM  4gb RAM, 90gb HDD, Network adapter on VMNet for now
 * > SELECT THIN PROVISION!
 #### Setting up the AD machine
-* It'g going to have you go through all the different 
+
 
 Adding AD DS, DNS, and DHCP
 Go within the Powershell and enter the following configuration for the Network Adapter making sure that you have
