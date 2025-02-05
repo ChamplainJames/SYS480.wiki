@@ -7,3 +7,6 @@
 * Then go to services, find NTP service, ensure it is started and set to start/stop with host
 * Now on xubunutu we are mounting our VSCA ISO
 * This is where we go your datastore brower > isos > upload This PC > CYBER-SHARE(X:) > ISOs > S25 >SYS480 > VMware-VCSA-all-8.0.0.20519528.
+* Go to your xubuntu machine to then edit your setting > Datastore file then > isos > VMware-VCSA-all-8.0.0.20519528.
+* From there your xubunutu machine should restart and you will have a file that will pop up
+* go to media > your name > VMware VCSA > vcsa-ui-installer > lin64 > installer then run through the GUI and follow the video.
