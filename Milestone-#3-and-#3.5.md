@@ -34,7 +34,7 @@
 ### Creating a new datacenter
 * Right click vcenter.james.local, and click new datacenter
 * Right click on the datacenter named 480-james and click add host
-* IP: 192.168.3.223
+* IP: 192.168.3.229
 * Use EXSi username and password
 ### Joining VCenter to Domain
 ## On AD VM (win-server)
