@@ -14,7 +14,7 @@
 ### Installing VCenter
 * Datastore: Enable Thin Disk Mode for Thin Provisioning
 ### VCenter Deployment Target
-* ESXi Host: 192.168.3.223
+* ESXi Host: 192.168.3.229
 * Deployment Size: Tiny (Default)
 ### Network Settings
 * Network: 480-WAN
