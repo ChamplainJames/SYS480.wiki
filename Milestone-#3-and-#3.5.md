@@ -10,7 +10,11 @@
 * Go to your xubuntu machine to then edit your setting > Datastore file then > isos > VMware-VCSA-all-8.0.0.20519528.
 * From there your xubunutu machine should restart and you will have a file that will pop up
 * go to media > your name > VMware VCSA > vcsa-ui-installer > lin64 > installer then run through the GUI and follow the video.
-
+### xubuntu-wan
+* Make sure VCSA ISO is mounted and connected to your VM
+![image](https://github.com/user-attachments/assets/33dee747-0468-4496-87b7-bd422e80ac9b)
+* Go to /media/user/VMWare/VCSA/vcsa-ui-installer/lin64
+* Run ./installer
 ### Installing VCenter
 * Datastore: Enable Thin Disk Mode for Thin Provisioning
 ### VCenter Deployment Target
